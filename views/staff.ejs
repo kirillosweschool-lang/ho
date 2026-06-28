@@ -1,0 +1,41 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="page-shell">
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">Staff View</span>
+      <h1>Staff Data</h1>
+      <p>Teachers and staff members available to your role.</p>
+    </div>
+  </section>
+
+  <section class="table-panel">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Title</th>
+          <th>School</th>
+          <th>Department</th>
+          <th>Evaluation</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% staff.forEach((member) => { %>
+          <tr>
+            <td><strong><%= member.name %></strong></td>
+            <td><%= member.title %></td>
+            <td><%= member.school_name %></td>
+            <td><%= member.department_name %></td>
+            <td><span class="pill"><%= member.evaluation_score %> / 5</span></td>
+            <td><span class="status <%= member.status %>"><%= member.status %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

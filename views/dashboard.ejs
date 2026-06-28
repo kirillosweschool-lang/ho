@@ -1,0 +1,37 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="page-shell">
+  <%- include('partials/flash') %>
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">Control Center</span>
+      <h1>Dashboard</h1>
+      <p>Your current data scope: <strong><%= scopeLabel %></strong></p>
+    </div>
+  </section>
+
+  <section class="cards-grid">
+    <% cards.forEach((card) => { %>
+      <a class="stat-card" href="<%= card.link %>">
+        <span><%= card.label %></span>
+        <strong><%= card.value %></strong>
+        <small><%= card.title %></small>
+      </a>
+    <% }) %>
+  </section>
+
+  <section class="panel">
+    <h2>Available Modules</h2>
+    <div class="module-grid">
+      <% if (permissions.school_data?.can_view) { %><a href="/school-data">School Data</a><% } %>
+      <% if (permissions.staff?.can_view) { %><a href="/staff">Staff Performance</a><% } %>
+      <% if (permissions.students?.can_view) { %><a href="/students">Student Progress</a><% } %>
+      <% if (permissions.reports?.can_view) { %><a href="/reports">Reports</a><% } %>
+      <% if (permissions.admin_users?.can_view) { %><a href="/admin/users">User Management</a><% } %>
+      <% if (permissions.roles?.can_view) { %><a href="/admin/roles">Roles & Permissions</a><% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

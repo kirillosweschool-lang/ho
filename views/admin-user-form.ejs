@@ -1,0 +1,49 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="page-shell narrow">
+  <%- include('partials/flash') %>
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">Administration</span>
+      <h1>Create User</h1>
+      <p>Create a new staff account and assign role privileges.</p>
+    </div>
+  </section>
+
+  <section class="form-panel">
+    <form action="/admin/users" method="POST" class="stack-form">
+      <label>Name <input type="text" name="name" required /></label>
+      <label>Email <input type="email" name="email" required /></label>
+      <label>Password <input type="password" name="password" required /></label>
+      <label>Role
+        <select name="role_id" required>
+          <option value="">Select role</option>
+          <% roles.forEach((role) => { %>
+            <option value="<%= role.id %>"><%= role.display_name %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>School
+        <select name="school_id">
+          <option value="">All / Not assigned</option>
+          <% schools.forEach((school) => { %>
+            <option value="<%= school.id %>"><%= school.name %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>Department
+        <select name="department_id">
+          <option value="">All / Not assigned</option>
+          <% departments.forEach((department) => { %>
+            <option value="<%= department.id %>"><%= department.name %></option>
+          <% }) %>
+        </select>
+      </label>
+      <label>Class name for teachers only <input type="text" name="class_name" placeholder="Example: G10-A" /></label>
+      <button class="primary-button full" type="submit">Create User</button>
+    </form>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

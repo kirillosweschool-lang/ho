@@ -1,0 +1,32 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="page-shell">
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">Security</span>
+      <h1>Roles & Permissions</h1>
+      <p>Review what each role can view, edit, and delete.</p>
+    </div>
+  </section>
+
+  <section class="roles-grid">
+    <% roles.forEach((role) => { %>
+      <article class="role-card">
+        <h3><%= role.display_name %></h3>
+        <div class="permission-list">
+          <% (permissionMap[role.id] || []).forEach((permission) => { %>
+            <div>
+              <strong><%= permission.module_name.replaceAll('_', ' ') %></strong>
+              <span>View: <%= permission.can_view ? 'Yes' : 'No' %></span>
+              <span>Edit: <%= permission.can_edit ? 'Yes' : 'No' %></span>
+              <span>Delete: <%= permission.can_delete ? 'Yes' : 'No' %></span>
+            </div>
+          <% }) %>
+        </div>
+      </article>
+    <% }) %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,29 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="auth-page">
+  <section class="auth-card">
+    <div class="auth-visual">
+      <img src="/assets/logo.svg" alt="Portal logo" />
+      <h1>Staff Login</h1>
+      <p>Enter using your official account to open the data allowed for your role.</p>
+    </div>
+    <form class="auth-form" action="/login" method="POST">
+      <%- include('partials/flash') %>
+      <label>
+        Email
+        <input type="email" name="email" placeholder="ceo@school.local" required />
+      </label>
+      <label>
+        Password
+        <input id="password" type="password" name="password" placeholder="••••••••" required />
+      </label>
+      <button class="primary-button full" type="submit">Login</button>
+      <div class="demo-box">
+        <strong>Demo:</strong> ceo@school.local / Admin@12345
+      </div>
+    </form>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

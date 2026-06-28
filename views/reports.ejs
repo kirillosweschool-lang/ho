@@ -1,0 +1,28 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="page-shell">
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">Reports</span>
+      <h1>Reports</h1>
+      <p>Reports filtered automatically according to your role.</p>
+    </div>
+  </section>
+
+  <section class="report-grid">
+    <% reports.forEach((report) => { %>
+      <article class="report-card">
+        <span class="pill"><%= report.report_type %></span>
+        <h3><%= report.title %></h3>
+        <p><%= report.summary %></p>
+        <footer>
+          <span><%= report.school_name %></span>
+          <span>By <%= report.created_by || 'System' %></span>
+        </footer>
+      </article>
+    <% }) %>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

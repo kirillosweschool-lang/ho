@@ -1,0 +1,13 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="error-page">
+  <section class="error-card">
+    <span class="eyebrow">Error <%= statusCode %></span>
+    <h1><%= title %></h1>
+    <p><%= message %></p>
+    <a class="primary-button" href="<%= user ? '/dashboard' : '/' %>">Go Back</a>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

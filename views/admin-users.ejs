@@ -1,0 +1,56 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="page-shell">
+  <%- include('partials/flash') %>
+  <section class="page-heading between">
+    <div>
+      <span class="eyebrow">Administration</span>
+      <h1>Users</h1>
+      <p>Manage staff accounts and role assignments.</p>
+    </div>
+    <% if (permissions.admin_users?.can_edit) { %>
+      <a class="primary-button" href="/admin/users/new">Create User</a>
+    <% } %>
+  </section>
+
+  <section class="table-panel">
+    <table>
+      <thead>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Role</th>
+          <th>School</th>
+          <th>Department</th>
+          <th>Class</th>
+          <th>Status</th>
+          <% if (permissions.admin_users?.can_edit) { %><th>Action</th><% } %>
+        </tr>
+      </thead>
+      <tbody>
+        <% users.forEach((account) => { %>
+          <tr>
+            <td><strong><%= account.name %></strong></td>
+            <td><%= account.email %></td>
+            <td><%= account.role_name %></td>
+            <td><%= account.school_name || 'All' %></td>
+            <td><%= account.department_name || 'All' %></td>
+            <td><%= account.class_name || '-' %></td>
+            <td><span class="status <%= account.status %>"><%= account.status %></span></td>
+            <% if (permissions.admin_users?.can_edit) { %>
+              <td>
+                <form action="/admin/users/<%= account.id %>/status" method="POST">
+                  <input type="hidden" name="status" value="<%= account.status === 'active' ? 'inactive' : 'active' %>" />
+                  <button class="small-button" type="submit"><%= account.status === 'active' ? 'Deactivate' : 'Activate' %></button>
+                </form>
+              </td>
+            <% } %>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

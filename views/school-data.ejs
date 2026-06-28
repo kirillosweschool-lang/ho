@@ -1,0 +1,41 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="page-shell">
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">Organization View</span>
+      <h1>School Data</h1>
+      <p>Schools visible according to your role and assigned scope.</p>
+    </div>
+  </section>
+
+  <section class="table-panel">
+    <table>
+      <thead>
+        <tr>
+          <th>School</th>
+          <th>City</th>
+          <th>Students</th>
+          <th>Staff</th>
+          <th>Avg. Progress</th>
+          <th>Avg. Attendance</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% schools.forEach((school) => { %>
+          <tr>
+            <td><strong><%= school.name %></strong></td>
+            <td><%= school.city %></td>
+            <td><%= school.students_count %></td>
+            <td><%= school.teachers_count %></td>
+            <td><%= school.avg_progress || 0 %>%</td>
+            <td><%= school.avg_attendance || 0 %>%</td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

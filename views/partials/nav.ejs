@@ -1,0 +1,33 @@
+<header class="topbar">
+  <a class="brand" href="<%= user ? '/dashboard' : '/' %>">
+    <img src="/assets/logo.svg" alt="Portal logo" />
+    <span><%= appName %></span>
+  </a>
+
+  <nav class="nav-links">
+    <% if (user) { %>
+      <a class="<%= currentPath === '/dashboard' ? 'active' : '' %>" href="/dashboard">Dashboard</a>
+      <% if (permissions.school_data?.can_view) { %><a class="<%= currentPath === '/school-data' ? 'active' : '' %>" href="/school-data">School Data</a><% } %>
+      <% if (permissions.staff?.can_view) { %><a class="<%= currentPath === '/staff' ? 'active' : '' %>" href="/staff">Staff</a><% } %>
+      <% if (permissions.students?.can_view) { %><a class="<%= currentPath === '/students' ? 'active' : '' %>" href="/students">Students</a><% } %>
+      <% if (permissions.reports?.can_view) { %><a class="<%= currentPath === '/reports' ? 'active' : '' %>" href="/reports">Reports</a><% } %>
+      <% if (permissions.admin_users?.can_view) { %><a class="<%= currentPath.startsWith('/admin/users') ? 'active' : '' %>" href="/admin/users">Users</a><% } %>
+      <% if (permissions.roles?.can_view) { %><a class="<%= currentPath === '/admin/roles' ? 'active' : '' %>" href="/admin/roles">Roles</a><% } %>
+    <% } else { %>
+      <a href="#features">Features</a>
+      <a href="/login" class="nav-button">Staff Login</a>
+    <% } %>
+  </nav>
+
+  <% if (user) { %>
+    <div class="user-area">
+      <div>
+        <strong><%= user.name %></strong>
+        <small><%= user.role_display_name %></small>
+      </div>
+      <form action="/logout" method="POST">
+        <button class="ghost-button" type="submit">Logout</button>
+      </form>
+    </div>
+  <% } %>
+</header>

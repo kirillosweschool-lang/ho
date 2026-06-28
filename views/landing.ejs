@@ -1,0 +1,54 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main>
+  <section class="hero">
+    <div class="hero-content">
+      <div class="eyebrow">School Intelligence Platform</div>
+      <h1>One professional portal for landing pages, staff login, and privileged dashboards.</h1>
+      <p>
+        Give every staff member the right data only: CEO overview, academic development reports,
+        principal school data, HOD department access, teacher class data, and admin controls.
+      </p>
+      <div class="hero-actions">
+        <a class="primary-button" href="/login">Staff Login</a>
+        <a class="secondary-button" href="#features">Explore Features</a>
+      </div>
+    </div>
+    <div class="hero-card">
+      <img src="/assets/logo.svg" alt="Portal mark" />
+      <h2>Privilege-Based Access</h2>
+      <p>Every protected page checks permissions on the server before showing data.</p>
+      <div class="mini-grid">
+        <span>CEO</span><span>Principal</span><span>HOD</span><span>Teacher</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="section">
+    <div class="section-heading">
+      <span class="eyebrow">Core Modules</span>
+      <h2>Built for serious school management</h2>
+    </div>
+    <div class="feature-grid">
+      <article>
+        <h3>Landing Page</h3>
+        <p>A professional public homepage introducing the system before staff login.</p>
+      </article>
+      <article>
+        <h3>Secure Staff Login</h3>
+        <p>Encrypted passwords, protected sessions, and login controls.</p>
+      </article>
+      <article>
+        <h3>Role Dashboards</h3>
+        <p>Each role sees cards and data based on actual server-side permissions.</p>
+      </article>
+      <article>
+        <h3>Admin Control</h3>
+        <p>Admins can create users, assign roles, and review permissions.</p>
+      </article>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>

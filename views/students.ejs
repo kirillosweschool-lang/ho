@@ -1,0 +1,45 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+
+<main class="page-shell">
+  <section class="page-heading">
+    <div>
+      <span class="eyebrow">Student View</span>
+      <h1>Students</h1>
+      <p>Student progress and risk level according to your allowed scope.</p>
+    </div>
+  </section>
+
+  <section class="table-panel">
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Code</th>
+          <th>School</th>
+          <th>Year</th>
+          <th>Class</th>
+          <th>Attendance</th>
+          <th>Progress</th>
+          <th>Risk</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% students.forEach((student) => { %>
+          <tr>
+            <td><strong><%= student.full_name %></strong></td>
+            <td><%= student.student_code %></td>
+            <td><%= student.school_name %></td>
+            <td><%= student.year_level %></td>
+            <td><%= student.class_name %></td>
+            <td><%= student.attendance_percent %>%</td>
+            <td><%= student.progress_percent %>%</td>
+            <td><span class="risk"><%= student.risk_status %></span></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
